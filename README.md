@@ -49,6 +49,9 @@ Running domain (matches the article): an assistant for a software project’s **
 | 5 | [`05-plugins`](05-plugins/) | Packaging MCP + skills + commands |
 | 6 | [`06-skills`](06-skills/) | Progressive-loaded playbooks (`SKILL.md`) |
 | 7 | [`07-integration`](07-integration/) | Full stack + optional Agent Debugger |
+| 8 | [`08-mcp-issue-tracker`](08-mcp-issue-tracker/) | Fuller standalone MCP issue tracker (SQLite, six tools, resources, prompts) |
+
+Modules 01–07 are the learning path from the article (the same Northwind issue store, ending in one pipeline). [`08-mcp-issue-tracker`](08-mcp-issue-tracker/) is a fuller, self-contained MCP server you can actually use: its own SQLite database, six tools, three resources, three prompts, and a client that discovers and calls all of them. It does not replace [`04-mcp`](04-mcp/), which stays the protocol intro on the shared store.
 
 ## Quickstart
 
@@ -70,6 +73,7 @@ make mcp        # official MCP Python SDK stdio round-trip
 make plugins    # install plugin manifest
 make skills     # progressive skill load + triage report
 make integration  # one-shot full-stack answer (CLI)
+make mcp-issue-tracker  # SQLite tracker: discover tools/resources/prompts and call them
 ```
 
 Optional live LLM (free, local):
