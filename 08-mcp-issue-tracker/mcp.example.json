@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "issue-tracker": {
+      "command": "/ABSOLUTE/PATH/TO/ai-agent-stack/.venv/bin/python",
+      "args": ["-m", "issue_tracker.server"],
+      "env": {
+        "PYTHONPATH": "/ABSOLUTE/PATH/TO/ai-agent-stack/08-mcp-issue-tracker",
+        "ISSUE_TRACKER_DB": "/ABSOLUTE/PATH/TO/issues.db"
+      }
+    }
+  }
+}

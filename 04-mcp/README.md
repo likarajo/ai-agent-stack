@@ -89,3 +89,5 @@ PASSED 04-mcp/tests/test_mcp_smoke.py::test_stdio_client_roundtrip
 ## Next
 
 **05-plugins** packages an MCP server config (plus skills/commands) into an installable bundle.
+
+For a fuller standalone issue tracker — its own SQLite database, six tools, resources, prompts, and a client that discovers and calls all of them — see [`08-mcp-issue-tracker`](../08-mcp-issue-tracker/).

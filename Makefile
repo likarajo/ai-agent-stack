@@ -1,13 +1,13 @@
 PYTHON ?= python3
-PYTHONPATH := .:01-apis:02-tools:03-rag:04-mcp:05-plugins:06-skills:07-integration
+PYTHONPATH := .:01-apis:02-tools:03-rag:04-mcp:05-plugins:06-skills:07-integration:08-mcp-issue-tracker
 export PYTHONPATH
 PYTEST ?= $(PYTHON) -m pytest
 PIP ?= $(PYTHON) -m pip
 AGENT_DEBUGGER_URL ?= http://127.0.0.1:8000
 
 .PHONY: help install smoke \
-	apis tools rag mcp plugins skills integration chat chat-debugger \
-	test-apis test-tools test-rag test-mcp test-plugins test-skills test-integration \
+	apis tools rag mcp plugins skills integration mcp-issue-tracker chat chat-debugger \
+	test-apis test-tools test-rag test-mcp test-plugins test-skills test-integration test-mcp-issue-tracker \
 	test-all debugger-up debugger-down integration-debugger clone-debugger
 
 help:
@@ -74,7 +74,13 @@ test-skills:
 test-integration:
 	$(PYTEST) 07-integration/tests -q -rA
 
-test-all smoke: test-apis test-tools test-rag test-mcp test-plugins test-skills test-integration
+mcp-issue-tracker:
+	$(PYTHON) -m issue_tracker.client
+
+test-mcp-issue-tracker:
+	$(PYTEST) 08-mcp-issue-tracker/tests -q -rA
+
+test-all smoke: test-apis test-tools test-rag test-mcp test-plugins test-skills test-integration test-mcp-issue-tracker
 	@echo "All model-free smoke tests passed."
 
 clone-debugger:
